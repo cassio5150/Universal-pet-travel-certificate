@@ -32,6 +32,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--cream);
@@ -69,12 +70,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: .65rem;
+  padding-block: .45rem;
 }
 .brand { display: flex; align-items: center; gap: .65rem; min-width: 0; }
-.brand-logo { height: 54px; width: auto; border-radius: 10px; flex: none; }
+.brand-logo { height: 40px; width: auto; max-width: 150px; object-fit: contain; border-radius: 8px; flex: none; display: block; }
 .brand-mark svg { width: 100%; height: 100%; display: block; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text { display: none; }
 .brand-text strong { display: none; }
 .brand-text small { color: #f5a26b; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
 
@@ -459,4 +460,14 @@ legend, .field label {
   .site-header, .hero, form, .sticky-call, .result-actions, .site-footer { display: none !important; }
   body { background: #fff; }
   .result, .info-card, .disclaimer-box { box-shadow: none; break-inside: avoid; }
+}
+
+/* Mobile fit fixes */
+img, svg { max-width: 100%; }
+.hero h1 { overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 1.5rem); }
+  .brand-logo { height: 34px; max-width: 124px; }
+  .lang-btn { padding: .3rem .55rem; font-size: .8rem; }
+  .header-inner { gap: .5rem; }
 }
